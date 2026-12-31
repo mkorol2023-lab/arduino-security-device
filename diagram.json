@@ -1,0 +1,234 @@
+{
+  "version": 1,
+  "author": "Korol Mykyta",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-arduino-uno",
+      "id": "uno",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": -220,
+      "left": -180,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "sonar",
+      "top": -200,
+      "left": 0,
+      "attrs": {
+        "distance": "77"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -220,
+      "left": 240,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "btn",
+      "top": 260,
+      "left": -120,
+      "attrs": {
+        "color": "blue"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledG",
+      "top": 260,
+      "left": 40,
+      "attrs": {
+        "color": "green"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "ledR",
+      "top": 260,
+      "left": 110,
+      "attrs": {
+        "color": "red"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 340,
+      "left": 20,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 370,
+      "left": 100,
+      "attrs": {
+        "value": "220"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": 340,
+      "left": 180,
+      "attrs": {
+        "value": "100"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz",
+      "top": 240,
+      "left": 200,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "pir:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "pir:OUT",
+      "uno:2",
+      "green",
+      []
+    ],
+    [
+      "pir:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "sonar:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "sonar:TRIG",
+      "uno:9",
+      "blue",
+      []
+    ],
+    [
+      "sonar:ECHO",
+      "uno:10",
+      "purple",
+      []
+    ],
+    [
+      "sonar:GND",
+      "uno:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "uno:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "uno:A4",
+      "orange",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "uno:A5",
+      "yellow",
+      []
+    ],
+    [
+      "btn:1.l",
+      "uno:3",
+      "green",
+      []
+    ],
+    [
+      "btn:2.l",
+      "uno:GND.2",
+      "black",
+      []
+    ],
+    [
+      "uno:4",
+      "r1:1",
+      "green",
+      []
+    ],
+    [
+      "r1:2",
+      "ledG:A",
+      "green",
+      []
+    ],
+    [
+      "ledG:C",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "uno:5",
+      "r2:1",
+      "red",
+      []
+    ],
+    [
+      "r2:2",
+      "ledR:A",
+      "red",
+      []
+    ],
+    [
+      "ledR:C",
+      "uno:GND.3",
+      "black",
+      []
+    ],
+    [
+      "uno:6",
+      "r3:1",
+      "gray",
+      []
+    ],
+    [
+      "r3:2",
+      "bz:2",
+      "gray",
+      []
+    ],
+    [
+      "bz:1",
+      "uno:GND.3",
+      "black",
+      []
+    ]
+  ]
+}
